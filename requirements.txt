@@ -1,0 +1,13 @@
+fastapi
+uvicorn
+python-multipart
+websockets
+numpy
+sounddevice
+soundfile
+webrtcvad
+python-dotenv
+pydub
+faster-whisper
+openai
+edge-tts
