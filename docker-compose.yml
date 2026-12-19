@@ -1,0 +1,32 @@
+services:
+  app:
+    build:
+      context: .
+      target: app
+    ports:
+      - "127.0.0.1:8765:8765"
+    networks: [private]
+    volumes:
+      - personal:/app/storage
+      - index:/app/data
+      - ./models:/app/models:ro
+    security_opt:
+      - no-new-privileges:true
+    cap_drop: [ALL]
+    read_only: true
+    tmpfs: [/tmp]
+  public-import:
+    profiles: ["public"]
+    build:
+      context: .
+      target: importer
+    volumes:
+      - ./data/raw:/app/data/raw
+    security_opt:
+      - no-new-privileges:true
+networks:
+  private:
+    internal: true
+volumes:
+  personal:
+  index:

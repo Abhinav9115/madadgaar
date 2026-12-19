@@ -1,18 +1,20 @@
-# Python
-__pycache__/
-*.py[cod]
-*$py.class
-venv/
-.env
-
-# Node
+storage/
+models/*
+!models/README.md
+data/
+.local/
+.venv/
 node_modules/
 dist/
-.DS_Store
-
-# IDE
-.vscode/
-.idea/
-
-# Artifacts
+.env
+__pycache__/
+*.pyc
+.pytest_cache/
+*.sqlite*
+*.db
 *.wav
+*.gguf
+*.log
+*.zip
+*.tsbuildinfo
+*.tmp
